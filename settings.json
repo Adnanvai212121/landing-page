@@ -1,0 +1,10 @@
+{
+  "whatsapp_number": "+1234567890",
+  "boost": {
+    "enabled": false,
+    "start_date": null,
+    "end_date": null,
+    "base_count": 2847,
+    "hourly_increment": 12
+  }
+}

@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0f0f1a;
+            --bg-secondary: #1a1a2e;
+            --bg-card: #16162a;
+            --accent-purple: #8b5cf6;
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-pink: #ec4899;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --border-color: #27273a;
+            --whatsapp-green: #25D366;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        /* Login Page */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            padding: 20px;
+        }
+
+        .login-box {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-color);
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-logo h1 {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .login-logo p {
+            color: var(--text-secondary);
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-success {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: var(--danger);
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* Dashboard Layout */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .dashboard.show {
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 16px 12px;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 4px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(59, 130, 246, 0.2));
+            color: var(--accent-purple);
+        }
+
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .sidebar-footer {
+            padding: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            padding: 32px;
+            min-height: 100vh;
+        }
+
+        .page-header {
+            margin-bottom: 32px;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 24px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Upload Area */
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 16px;
+            padding: 48px 32px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-area:hover {
+            border-color: var(--accent-purple);
+            background: rgba(139, 92, 246, 0.05);
+        }
+
+        .upload-area.dragover {
+            border-color: var(--accent-green);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .upload-area input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .upload-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .upload-icon svg {
+            width: 28px;
+            height: 28px;
+            color: white;
+        }
+
+        .upload-text h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .upload-text p {
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .upload-instructions {
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .upload-instructions h4 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--accent-purple);
+        }
+
+        .upload-instructions ul {
+            list-style: none;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .upload-instructions li {
+            padding: 4px 0;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .upload-instructions li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent-purple);
+        }
+
+        /* Preview Section */
+        .preview-section {
+            margin-top: 24px;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .preview-header h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .preview-container {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 9/16;
+            max-width: 280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .preview-container img,
+        .preview-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .preview-empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+        }
+
+        .preview-empty svg {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 12px;
+            opacity: 0.5;
+        }
+
+        .preview-info {
+            margin-top: 16px;
+            padding: 16px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+        }
+
+        .preview-info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 13px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .preview-info-row:last-child {
+            border-bottom: none;
+        }
+
+        .preview-info-row span:first-child {
+            color: var(--text-secondary);
+        }
+
+        .preview-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .preview-actions .btn {
+            flex: 1;
+        }
+
+        /* WhatsApp Section */
+        .whatsapp-form {
+            max-width: 400px;
+        }
+
+        .whatsapp-input-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .whatsapp-input-group input {
+            flex: 1;
+            padding: 14px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 15px;
+        }
+
+        .whatsapp-input-group input:focus {
+            outline: none;
+            border-color: var(--whatsapp-green);
+            box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.2);
+        }
+
+        .whatsapp-input-group .btn {
+            width: auto;
+            padding: 14px 24px;
+        }
+
+        .whatsapp-preview {
+            margin-top: 24px;
+            padding: 20px;
+            background: rgba(37, 211, 102, 0.1);
+            border-radius: 12px;
+            border: 1px solid rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-preview h4 {
+            font-size: 13px;
+            color: var(--whatsapp-green);
+            margin-bottom: 8px;
+        }
+
+        .whatsapp-preview p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Analytics */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-card .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .stat-card.visits .stat-icon {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--accent-blue);
+        }
+
+        .stat-card.clicks .stat-icon {
+            background: rgba(37, 211, 102, 0.2);
+            color: var(--whatsapp-green);
+        }
+
+        .stat-card.ctr .stat-icon {
+            background: rgba(236, 72, 153, 0.2);
+            color: var(--accent-pink);
+        }
+
+        .stat-card .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .stat-card .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Logs */
+        .logs-section {
+            margin-top: 24px;
+        }
+
+        .logs-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .logs-tab {
+            padding: 10px 20px;
+            background: var(--bg-secondary);
+            border: none;
+            border-radius: 10px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logs-tab.active {
+            background: var(--accent-purple);
+            color: white;
+        }
+
+        .logs-table-container {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .logs-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .logs-table th,
+        .logs-table td {
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        .logs-table th {
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            font-weight: 500;
+            position: sticky;
+            top: 0;
+        }
+
+        .logs-table td {
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .logs-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .logs-table tr:hover td {
+            background: rgba(139, 92, 246, 0.05);
+        }
+
+        .logs-empty {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+        }
+
+        /* Links Section */
+        .links-grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .link-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .link-card:hover {
+            border-color: var(--accent-purple);
+            transform: translateX(4px);
+        }
+
+        .link-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .link-icon.landing {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+        }
+
+        .link-icon.admin {
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+        }
+
+        .link-icon.api {
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-blue));
+        }
+
+        .link-icon svg {
+            width: 24px;
+            height: 24px;
+            color: white;
+        }
+
+        .link-info {
+            flex: 1;
+        }
+
+        .link-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .link-info p {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-family: monospace;
+        }
+
+        .link-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .link-btn {
+            padding: 8px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .link-btn:hover {
+            background: var(--accent-purple);
+            border-color: var(--accent-purple);
+            color: white;
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            padding: 16px 20px;
+            border-radius: 12px;
+            color: white;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .toast.success {
+            background: var(--accent-green);
+        }
+
+        .toast.error {
+            background: var(--danger);
+        }
+
+        .toast.info {
+            background: var(--accent-blue);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <div class="login-box">
+            <div class="login-logo">
+                <h1>Admin Dashboard</h1>
+                <p>Sign in to manage your landing page</p>
+            </div>
+            <div class="error-message" id="loginError"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="admin@site.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary" id="loginBtn">
+                    Sign In
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Admin Panel</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-item active" data-tab="upload">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    Upload Content
+                </div>
+                <div class="nav-item" data-tab="whatsapp">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                    </svg>
+                    WhatsApp Number
+                </div>
+                <div class="nav-item" data-tab="analytics">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                    Analytics
+                </div>
+                <div class="nav-item" data-tab="links">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+                    </svg>
+                    Links
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logoutBtn">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                    </svg>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Tab -->
+            <div class="tab-content active" id="uploadTab">
+                <div class="page-header">
+                    <h1>Upload Content</h1>
+                    <p>Upload images or videos for your landing page</p>
+                </div>
+
+                <div class="card">
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" id="fileInput" accept="image/jpeg,image/jpg,image/png,image/gif,video/mp4">
+                        <div class="upload-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                            </svg>
+                        </div>
+                        <div class="upload-text">
+                            <h3>Drop your file here or click to browse</h3>
+                            <p>Support for images (JPG, PNG, GIF) and videos (MP4)</p>
+                        </div>
+                        <div class="upload-instructions">
+                            <h4>📋 Upload Guidelines</h4>
+                            <ul>
+                                <li>Recommended frame size: 1080×1920px (9:16)</li>
+                                <li>Max file size: 10MB</li>
+                                <li>Formats: JPG, PNG, GIF, MP4</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="preview-section" id="previewSection" style="display: none;">
+                    <div class="card">
+                        <div class="preview-header">
+                            <h3>Current Content</h3>
+                        </div>
+                        <div class="preview-container" id="previewContainer">
+                            <div class="preview-empty">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                                <p>No content uploaded</p>
+                            </div>
+                        </div>
+                        <div class="preview-info" id="previewInfo" style="display: none;">
+                            <div class="preview-info-row">
+                                <span>Type</span>
+                                <span id="infoType">-</span>
+                            </div>
+                            <div class="preview-info-row">
+                                <span>Filename</span>
+                                <span id="infoFilename">-</span>
+                            </div>
+                            <div class="preview-info-row">
+                                <span>Size</span>
+                                <span id="infoSize">-</span>
+                            </div>
+                            <div class="preview-info-row">
+                                <span>Uploaded</span>
+                                <span id="infoDate">-</span>
+                            </div>
+                        </div>
+                        <div class="preview-actions">
+                            <button class="btn btn-danger" id="deleteContentBtn">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                                Delete Content
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WhatsApp Tab -->
+            <div class="tab-content" id="whatsappTab">
+                <div class="page-header">
+                    <h1>WhatsApp Number</h1>
+                    <p>Configure the WhatsApp number for the CTA button</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <svg width="20" height="20" fill="#25D366" viewBox="0 0 24 24">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                        WhatsApp Configuration
+                    </div>
+                    <div class="whatsapp-form">
+                        <div class="form-group">
+                            <label for="whatsappNumber">WhatsApp Number</label>
+                            <div class="whatsapp-input-group">
+                                <input type="text" id="whatsappNumber" placeholder="+1234567890">
+                                <button class="btn btn-success" id="saveWhatsappBtn">
+                                    Save
+                                </button>
+                            </div>
+                        </div>
+                        <div class="whatsapp-preview">
+                            <h4>🔗 Generated Link</h4>
+                            <p id="whatsappLink">https://wa.me/</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Boost Settings Card -->
+                <div class="card" style="margin-top:24px;">
+                    <div class="card-title">
+                        <svg width="20" height="20" fill="none" stroke="#f59e0b" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                        🔥 Boost Settings — Social Proof Counter
+                    </div>
+                    <p style="color:var(--text-secondary);font-size:13px;margin-bottom:20px;">
+                        এই সেটিং চালু করলে Landing Page এ "X people claimed today" সংখ্যা প্রতি ঘণ্টায় বৃদ্ধি পাবে।
+                    </p>
+
+                    <div class="form-group">
+                        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+                            <input type="checkbox" id="boostEnabled" style="width:18px;height:18px;accent-color:#f59e0b;">
+                            <span>Boost চালু করুন (Enable Boost)</span>
+                        </label>
+                    </div>
+
+                    <div id="boostFields" style="display:none;">
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label for="boostStartDate">Start Date & Time</label>
+                                <input type="datetime-local" id="boostStartDate" style="width:100%;padding:12px 14px;background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:10px;color:var(--text-primary);font-size:14px;">
+                            </div>
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label for="boostEndDate">End Date & Time</label>
+                                <input type="datetime-local" id="boostEndDate" style="width:100%;padding:12px 14px;background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:10px;color:var(--text-primary);font-size:14px;">
+                            </div>
+                        </div>
+
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label for="boostBaseCount">শুরুর সংখ্যা (Base Count)</label>
+                                <input type="number" id="boostBaseCount" value="2847" min="0" style="width:100%;padding:12px 14px;background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:10px;color:var(--text-primary);font-size:14px;">
+                            </div>
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label for="boostHourlyIncrement">প্রতি ঘণ্টায় বৃদ্ধি (Per Hour)</label>
+                                <input type="number" id="boostHourlyIncrement" value="12" min="1" style="width:100%;padding:12px 14px;background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:10px;color:var(--text-primary);font-size:14px;">
+                            </div>
+                        </div>
+
+                        <div style="padding:14px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:10px;margin-bottom:16px;">
+                            <p style="color:#f59e0b;font-size:13px;">📊 <strong>Current Count Preview:</strong> <span id="boostPreviewCount" style="font-size:15px;font-weight:700;">—</span></p>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-success" id="saveBoostBtn" style="background:linear-gradient(135deg,#f59e0b,#d97706);">
+                        💾 Save Boost Settings
+                    </button>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div class="tab-content" id="analyticsTab">
+                <div class="page-header">
+                    <h1>Analytics</h1>
+                    <p>Track your landing page performance</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card visits">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-value" id="totalVisits">0</div>
+                        <div class="stat-label">Total Visits</div>
+                    </div>
+                    <div class="stat-card clicks">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-value" id="totalClicks">0</div>
+                        <div class="stat-label">WhatsApp Clicks</div>
+                    </div>
+                    <div class="stat-card ctr">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-value" id="ctrValue">0%</div>
+                        <div class="stat-label">Click-Through Rate</div>
+                    </div>
+                </div>
+
+                <div class="logs-section">
+                    <div class="logs-tabs">
+                        <button class="logs-tab active" data-log="visits">Visit Logs</button>
+                        <button class="logs-tab" data-log="clicks">Click Logs</button>
+                    </div>
+                    <div class="logs-table-container">
+                        <table class="logs-table" id="logsTable">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>IP Address</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+                            <tbody id="logsBody">
+                                <tr>
+                                    <td colspan="3" class="logs-empty">No logs available</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Links Tab -->
+            <div class="tab-content" id="linksTab">
+                <div class="page-header">
+                    <h1>Project Links</h1>
+                    <p>Quick access to all project URLs</p>
+                </div>
+
+                <div class="links-grid">
+                    <div class="link-card">
+                        <div class="link-icon landing">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                            </svg>
+                        </div>
+                        <div class="link-info">
+                            <h4>Landing Page</h4>
+                            <p id="landingLink">http://localhost:3000/</p>
+                        </div>
+                        <div class="link-actions">
+                            <button class="link-btn" onclick="copyLink('landingLink')">Copy</button>
+                            <button class="link-btn" onclick="openLink('landingLink')">Open</button>
+                        </div>
+                    </div>
+
+                    <div class="link-card">
+                        <div class="link-icon admin">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="link-info">
+                            <h4>Admin Dashboard</h4>
+                            <p id="adminLink">http://localhost:3000/admin</p>
+                        </div>
+                        <div class="link-actions">
+                            <button class="link-btn" onclick="copyLink('adminLink')">Copy</button>
+                            <button class="link-btn" onclick="openLink('adminLink')">Open</button>
+                        </div>
+                    </div>
+
+                    <div class="link-card">
+                        <div class="link-icon api">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <div class="link-info">
+                            <h4>API Base URL</h4>
+                            <p id="apiLink">http://localhost:3000/api</p>
+                        </div>
+                        <div class="link-actions">
+                            <button class="link-btn" onclick="copyLink('apiLink')">Copy</button>
+                            <button class="link-btn" onclick="openLink('apiLink')">Open</button>
+                        </div>
+                    </div>
+
+                    <div class="link-card">
+                        <div class="link-icon" style="background: linear-gradient(135deg, #25D366, #128C7E);">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <div class="link-info">
+                            <h4>FB Ads WhatsApp Redirect</h4>
+                            <p id="redirectLink">http://localhost:3000/go</p>
+                        </div>
+                        <div class="link-actions">
+                            <button class="link-btn" onclick="copyLink('redirectLink')">Copy</button>
+                            <button class="link-btn" onclick="openLink('redirectLink')">Open</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // API Base URL
+        const API_URL = window.location.origin;
+
+        // State
+        let token = localStorage.getItem('adminToken');
+        let currentContent = null;
+        let analyticsData = null;
+
+        // DOM Elements
+        const loginPage = document.getElementById('loginPage');
+        const dashboard = document.getElementById('dashboard');
+        const loginForm = document.getElementById('loginForm');
+        const loginError = document.getElementById('loginError');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            if (token) {
+                showDashboard();
+                loadAllData();
+            }
+        });
+
+        // Login
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('loginBtn');
+
+            loginBtn.innerHTML = '<div class="spinner"></div>';
+            loginBtn.disabled = true;
+
+            try {
+                const response = await fetch(`${API_URL}/api/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    token = data.token;
+                    localStorage.setItem('adminToken', token);
+                    showDashboard();
+                    loadAllData();
+                    showToast('Login successful!', 'success');
+                } else {
+                    loginError.textContent = data.error || 'Login failed';
+                    loginError.classList.add('show');
+                }
+            } catch (error) {
+                loginError.textContent = 'Network error. Please try again.';
+                loginError.classList.add('show');
+            } finally {
+                loginBtn.innerHTML = 'Sign In';
+                loginBtn.disabled = false;
+            }
+        });
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('adminToken');
+            token = null;
+            loginPage.style.display = 'flex';
+            dashboard.classList.remove('show');
+            showToast('Logged out successfully', 'info');
+        });
+
+        // Show dashboard
+        function showDashboard() {
+            loginPage.style.display = 'none';
+            dashboard.classList.add('show');
+        }
+
+        // Load all data
+        async function loadAllData() {
+            await Promise.all([
+                loadContent(),
+                loadSettings(),
+                loadAnalytics()
+            ]);
+        }
+
+        // Tab Navigation
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const tab = item.dataset.tab;
+
+                // Update active nav
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                item.classList.add('active');
+
+                // Show tab content
+                document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+                document.getElementById(`${tab}Tab`).classList.add('active');
+            });
+        });
+
+        // ==================== UPLOAD TAB ====================
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+
+        // Drag and drop
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFileUpload(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFileUpload(e.target.files[0]);
+            }
+        });
+
+        async function handleFileUpload(file) {
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch(`${API_URL}/api/content/upload`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` },
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showToast('File uploaded successfully!', 'success');
+                    loadContent();
+                } else {
+                    showToast(data.error || 'Upload failed', 'error');
+                }
+            } catch (error) {
+                showToast('Upload failed. Please try again.', 'error');
+            }
+        }
+
+        // Load content
+        async function loadContent() {
+            try {
+                const response = await fetch(`${API_URL}/api/content`);
+                if (response.ok) {
+                    const content = await response.json();
+                    currentContent = content;
+                    displayContent(content);
+                } else {
+                    displayNoContent();
+                }
+            } catch (error) {
+                displayNoContent();
+            }
+        }
+
+        function displayContent(content) {
+            document.getElementById('previewSection').style.display = 'block';
+            const container = document.getElementById('previewContainer');
+
+            if (content.type === 'video') {
+                container.innerHTML = `<video src="${API_URL}${content.url}" controls></video>`;
+            } else {
+                container.innerHTML = `<img src="${API_URL}${content.url}" alt="Content">`;
+            }
+
+            document.getElementById('previewInfo').style.display = 'block';
+            document.getElementById('infoType').textContent = content.type.toUpperCase();
+            document.getElementById('infoFilename').textContent = content.originalName;
+            document.getElementById('infoSize').textContent = formatFileSize(content.size);
+            document.getElementById('infoDate').textContent = new Date(content.uploadedAt).toLocaleString();
+        }
+
+        function displayNoContent() {
+            document.getElementById('previewSection').style.display = 'block';
+            document.getElementById('previewContainer').innerHTML = `
+                <div class="preview-empty">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    <p>No content uploaded</p>
+                </div>
+            `;
+            document.getElementById('previewInfo').style.display = 'none';
+        }
+
+        // Delete content
+        document.getElementById('deleteContentBtn').addEventListener('click', async () => {
+            if (!confirm('Are you sure you want to delete this content?')) return;
+
+            try {
+                const response = await fetch(`${API_URL}/api/content`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (response.ok) {
+                    showToast('Content deleted successfully', 'success');
+                    displayNoContent();
+                } else {
+                    showToast('Failed to delete content', 'error');
+                }
+            } catch (error) {
+                showToast('Delete failed. Please try again.', 'error');
+            }
+        });
+
+        // ==================== WHATSAPP TAB ====================
+        const whatsappNumber = document.getElementById('whatsappNumber');
+        const saveWhatsappBtn = document.getElementById('saveWhatsappBtn');
+
+        // Stored boost settings
+        let currentBoostSettings = { enabled: false, start_date: null, end_date: null, base_count: 2847, hourly_increment: 12 };
+
+        async function loadSettings() {
+            try {
+                // Load full settings from admin endpoint (we use PUT endpoint response which includes boost)
+                // But GET /api/settings only returns public fields, so we load via a workaround: fetch then fill
+                const response = await fetch(`${API_URL}/api/settings`);
+                if (response.ok) {
+                    const settings = await response.json();
+                    whatsappNumber.value = settings.whatsapp_number || '';
+                    updateWhatsappLink(settings.whatsapp_number);
+                }
+                // Load full boost settings (stored in currentBoostSettings after save)
+                // We initialize from defaults until user saves
+                updateBoostPreview();
+            } catch (error) {
+                console.error('Failed to load settings:', error);
+            }
+        }
+
+        // Boost UI toggle
+        const boostEnabledEl = document.getElementById('boostEnabled');
+        const boostFieldsEl = document.getElementById('boostFields');
+        boostEnabledEl.addEventListener('change', () => {
+            boostFieldsEl.style.display = boostEnabledEl.checked ? 'block' : 'none';
+            updateBoostPreview();
+        });
+
+        ['boostStartDate','boostEndDate','boostBaseCount','boostHourlyIncrement'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updateBoostPreview);
+        });
+
+        function calculatePreviewCount() {
+            const base = parseInt(document.getElementById('boostBaseCount').value) || 2847;
+            const hourly = parseInt(document.getElementById('boostHourlyIncrement').value) || 12;
+            const startVal = document.getElementById('boostStartDate').value;
+            const endVal = document.getElementById('boostEndDate').value;
+
+            if (!boostEnabledEl.checked || !startVal) return base;
+
+            const now = new Date();
+            const start = new Date(startVal);
+            const end = endVal ? new Date(endVal) : null;
+
+            if (now < start) return base;
+            if (end && now > end) {
+                const totalHours = Math.floor((end - start) / 3600000);
+                return base + totalHours * hourly;
+            }
+            const hoursElapsed = Math.floor((now - start) / 3600000);
+            return base + hoursElapsed * hourly;
+        }
+
+        function updateBoostPreview() {
+            const count = calculatePreviewCount();
+            document.getElementById('boostPreviewCount').textContent = count.toLocaleString() + ' people claimed today';
+        }
+
+        whatsappNumber.addEventListener('input', (e) => {
+            updateWhatsappLink(e.target.value);
+        });
+
+        function updateWhatsappLink(number) {
+            const cleanNumber = number ? number.replace(/[^\d]/g, '') : '';
+            document.getElementById('whatsappLink').textContent = cleanNumber
+                ? `https://wa.me/${cleanNumber}`
+                : 'https://wa.me/';
+        }
+
+        saveWhatsappBtn.addEventListener('click', async () => {
+            const number = whatsappNumber.value.trim();
+            if (!number) {
+                showToast('Please enter a WhatsApp number', 'error');
+                return;
+            }
+            saveWhatsappBtn.innerHTML = '<div class="spinner"></div>';
+            saveWhatsappBtn.disabled = true;
+            try {
+                const response = await fetch(`${API_URL}/api/settings`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({ whatsapp_number: number, boost: currentBoostSettings })
+                });
+                if (response.ok) showToast('WhatsApp number saved!', 'success');
+                else showToast('Failed to save settings', 'error');
+            } catch (error) {
+                showToast('Save failed. Please try again.', 'error');
+            } finally {
+                saveWhatsappBtn.innerHTML = 'Save';
+                saveWhatsappBtn.disabled = false;
+            }
+        });
+
+        // Save Boost Settings
+        document.getElementById('saveBoostBtn').addEventListener('click', async () => {
+            const number = whatsappNumber.value.trim() || '+1234567890';
+            const boostEnabled = boostEnabledEl.checked;
+            const startDate = document.getElementById('boostStartDate').value;
+            const endDate = document.getElementById('boostEndDate').value;
+            const baseCount = parseInt(document.getElementById('boostBaseCount').value) || 2847;
+            const hourlyInc = parseInt(document.getElementById('boostHourlyIncrement').value) || 12;
+
+            currentBoostSettings = {
+                enabled: boostEnabled,
+                start_date: startDate ? new Date(startDate).toISOString() : null,
+                end_date: endDate ? new Date(endDate).toISOString() : null,
+                base_count: baseCount,
+                hourly_increment: hourlyInc
+            };
+
+            const btn = document.getElementById('saveBoostBtn');
+            btn.innerHTML = '<div class="spinner"></div>';
+            btn.disabled = true;
+
+            try {
+                const response = await fetch(`${API_URL}/api/settings`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({ whatsapp_number: number, boost: currentBoostSettings })
+                });
+                if (response.ok) {
+                    showToast('✅ Boost settings saved!', 'success');
+                    updateBoostPreview();
+                } else {
+                    showToast('Failed to save boost settings', 'error');
+                }
+            } catch (error) {
+                showToast('Save failed. Please try again.', 'error');
+            } finally {
+                btn.innerHTML = '💾 Save Boost Settings';
+                btn.disabled = false;
+            }
+        });
+
+        // ==================== ANALYTICS TAB ====================
+        async function loadAnalytics() {
+            try {
+                const response = await fetch(`${API_URL}/api/analytics`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (response.ok) {
+                    analyticsData = await response.json();
+                    displayAnalytics();
+                }
+            } catch (error) {
+                console.error('Failed to load analytics:', error);
+            }
+        }
+
+        function displayAnalytics() {
+            document.getElementById('totalVisits').textContent = analyticsData.total_visits.toLocaleString();
+            document.getElementById('totalClicks').textContent = analyticsData.total_clicks.toLocaleString();
+            document.getElementById('ctrValue').textContent = analyticsData.click_through_rate + '%';
+
+            // Display logs
+            displayLogs('visits');
+        }
+
+        // Log tabs
+        document.querySelectorAll('.logs-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.logs-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                displayLogs(tab.dataset.log);
+            });
+        });
+
+        function displayLogs(type) {
+            const logsBody = document.getElementById('logsBody');
+            const logs = type === 'visits' ? analyticsData.visit_logs : analyticsData.click_logs;
+
+            if (!logs || logs.length === 0) {
+                logsBody.innerHTML = '<tr><td colspan="3" class="logs-empty">No logs available</td></tr>';
+                return;
+            }
+
+            logsBody.innerHTML = logs.slice(0, 50).map(log => `
+                <tr>
+                    <td>${new Date(log.timestamp).toLocaleString()}</td>
+                    <td>${log.ip || 'Unknown'}</td>
+                    <td>${type === 'visits' ? (log.referrer || 'Direct') : log.type}</td>
+                </tr>
+            `).join('');
+        }
+
+        // ==================== LINKS TAB ====================
+        function copyLink(elementId) {
+            const text = document.getElementById(elementId).textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('Link copied to clipboard!', 'success');
+            });
+        }
+
+        function openLink(elementId) {
+            const text = document.getElementById(elementId).textContent;
+            window.open(text, '_blank');
+        }
+
+        // ==================== UTILITIES ====================
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    ${type === 'success'
+                        ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>'
+                        : type === 'error'
+                            ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>'
+                            : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>'
+                    }
+                </svg>
+                ${message}
+            `;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideIn 0.3s ease reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
